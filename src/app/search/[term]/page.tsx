@@ -4,13 +4,20 @@ import { getFetchUrl } from '@/u/getFetchUrl';
 import ResultsList from '@/c/ResultsList';
 
 type Props = {
-    searchParams: SearchParams;
-    params:{
+    searchParams: Promise<SearchParams>;
+    params: Promise<{
         term: string;
-    };
+    }>;
 };
 
-async function Search( {searchParams, params: { term } }: Props) {
+async function Search(props: Props) {
+  const params = await props.params;
+
+  const {
+    term
+  } = params;
+
+  const searchParams = await props.searchParams;
   // Check if the search term is missing; if so, redirect to the homepage ("/")
   if (!term) {
     redirect('/');

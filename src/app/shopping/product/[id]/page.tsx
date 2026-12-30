@@ -8,12 +8,18 @@ import { StarIcon } from '@heroicons/react/24/solid';
 export const revalidate = 720;
 
 type Props = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
-async function ProductPage({ params: { id } }: Props) {
+async function ProductPage(props: Props) {
+  const params = await props.params;
+
+  const {
+    id
+  } = params;
+
   // API Endpoint for Product Details
   const response = await fetch(getFetchUrl(`/api/shopping/product/${id}`));
   const productData = (await response.json()) as ProductData;
